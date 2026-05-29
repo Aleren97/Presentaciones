@@ -227,7 +227,7 @@
 
         <div class="slide layout-fullscreen active" style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1920&q=80');">
             <div class="content">
-                <span class="tag">Proyecto de 3ra Evaluación</span>
+                <span class="tag">Proyecto de 1° DAM</span>
                 <h1>CRM PowerBites</h1>
                 <p style="font-size: 2.5rem; color: var(--blanco_leche); font-weight: 300;">Desarrollo Técnico y Arquitectura de Software</p>
                 <div style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 30px;">
@@ -241,10 +241,10 @@
             <div class="split-text">
                 <h2>Modelo Relacional y Operaciones DML</h2>
                 <ul>
-                    <li><span class="highlight">Arquitectura de Datos:</span> Implementación estricta de 5 entidades clave (Clientes, Usuarios, Productos, Ventas, Detalle).</li>
+                    <li><span class="highlight">Arquitectura de Datos:</span> Implementación de 5 entidades clave (Clientes, Usuarios, Productos, Ventas, Detalle).</li>
                     <li><span class="highlight">Motores:</span> Persistencia diseñada en Oracle Database y migrada a MySQL.</li>
-                    <li><span class="highlight">Requisito DML:</span> Script PL/SQL con 5 operaciones de creación, modificación y eliminación jerárquica por tabla.</li>
-                    <li><span class="highlight">Transaccionalidad:</span> Bloques anónimos bajo principio "Todo o Nada" garantizados con <code>COMMIT</code> y <code>ROLLBACK</code> ante excepciones.</li>
+                    <li><span class="highlight">Transaccionalidad:</span> Scripts PL/SQL con 5 operaciones exactas de creación, modificación y eliminación por tabla.</li>
+                    <li><span class="highlight">Seguridad Referencial:</span> Bloques anónimos protegidos mediante <code>COMMIT</code> y <code>ROLLBACK</code> ante excepciones.</li>
                 </ul>
             </div>
             <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80'); background-position: left;"></div>
@@ -256,8 +256,8 @@
             <div class="split-text">
                 <h2>Lógica de Servidor (PL/SQL)</h2>
                 <ul>
-                    <li><span class="highlight">Bloques Nombrados:</span> 10 procedimientos y 10 funciones programados directamente en el servidor.</li>
-                    <li><span class="highlight">Lógica Interna:</span> Uso de bucles, control de flujo y funciones nativas para validaciones (ej. auditar '@' en correos).</li>
+                    <li><span class="highlight">Bloques Nombrados:</span> 2 procedimientos y 2 funciones programados directamente en el servidor por cada tabla.</li>
+                    <li><span class="highlight">Lógica Interna:</span> Uso de bucles, control de flujo y funciones nativas para validaciones automáticas.</li>
                     <li><span class="highlight">Análisis de Información:</span> 25 cursores implementados (5 por entidad).</li>
                     <li><span class="highlight">Eficiencia:</span> Uso mixto de cursores explícitos (<code>OPEN/FETCH</code>) e implícitos optimizados (<code>FOR IN</code>).</li>
                 </ul>
@@ -271,7 +271,7 @@
                 <ul>
                     <li><span class="highlight">Capa de Presentación:</span> Controladores robustos para interactuar con el usuario y bloquear fallos de tipografía.</li>
                     <li><span class="highlight">Capa de Negocio (Services):</span> El cerebro del sistema. Filtra y veta datos corruptos aplicando reglas de negocio antes de guardar.</li>
-                    <li><span class="highlight">Capa de Persistencia (Repositories):</span> Ejecuta el mapeo objeto-relacional y encapsula sentencias SQL.</li>
+                    <li><span class="highlight">Capa de Persistencia (Repositories):</span> Ejecuta el mapeo objeto-relacional y aísla las sentencias SQL.</li>
                     <li><span class="highlight">Capa de Entidades (POJO):</span> Encapsulan el estado en memoria para transportar la información.</li>
                 </ul>
             </div>
@@ -286,7 +286,7 @@
                 <ul>
                     <li><span class="highlight">POO Aplicada:</span> Herencia (superclase <code>Persona</code>), encapsulamiento absoluto y polimorfismo dinámico (<code>@Override</code>).</li>
                     <li><span class="highlight">Gestión de Red:</span> Patrón Singleton para una única conexión JDBC y estructura <code>try-with-resources</code> para control de memoria.</li>
-                    <li><span class="highlight">Seguridad:</span> Prevención de inyecciones SQL mediante el uso de <code>PreparedStatement</code>.</li>
+                    <li><span class="highlight">Seguridad:</span> Prevención de inyecciones de código mediante <code>PreparedStatement</code>.</li>
                     <li><span class="highlight">Persistencia Externa:</span> Motor de I/O nativo para exportar la base de datos a un fichero físico plano <code>.csv</code>.</li>
                 </ul>
             </div>
@@ -297,9 +297,9 @@
             <div class="split-text">
                 <h2>Diseño, Interfaz y Estilos</h2>
                 <ul>
-                    <li><span class="highlight">Estructura Semántica:</span> Vistas construidas bajo los estándares de accesibilidad HTML5.</li>
+                    <li><span class="highlight">Estructura Semántica:</span> Vistas construidas bajo estándares HTML5, independientes del backend Java.</li>
                     <li><span class="highlight">Layout Dinámico:</span> Interfaz fluida y responsive orquestada mediante <code>CSS Grid Layout</code>.</li>
-                    <li><span class="highlight">Variables Globales:</span> Centralización de la paleta corporativa mediante la pseudoclase <code>:root</code>.</li>
+                    <li><span class="highlight">Variables Globales:</span> Centralización de la paleta corporativa en la pseudoclase <code>:root</code>.</li>
                     <li><span class="highlight">Metodología BEM:</span> Aplicación estricta de "Bloque, Elemento, Modificador" para evitar colisiones en cascada.</li>
                 </ul>
             </div>
@@ -313,9 +313,9 @@
                 <h2>Dinamismo JS y Persistencia Local</h2>
                 <ul>
                     <li><span class="highlight">Programación Client-Side:</span> Clases JS ES6 para cada entidad, uso de arrow functions y callbacks.</li>
-                    <li><span class="highlight">Manipulación DOM:</span> Inyección de contenido en caliente sin recargas del navegador.</li>
-                    <li><span class="highlight">Persistencia Volátil:</span> Implementación de <code>sessionStorage</code> para retener carritos, clientes y listas en memoria local.</li>
-                    <li><span class="highlight">Serialización:</span> Formateo y recuperación de estados complejos mediante el estándar <code>JSON</code>.</li>
+                    <li><span class="highlight">Manipulación DOM:</span> Inyección de contenido en caliente interceptando eventos de usuario.</li>
+                    <li><span class="highlight">Almacenamiento Local:</span> Uso de <code>sessionStorage</code> para retener y simular el CRUD del lado del navegador.</li>
+                    <li><span class="highlight">Serialización:</span> Formateo y recuperación de estados de la aplicación mediante <code>JSON</code>.</li>
                 </ul>
             </div>
         </div>
@@ -325,10 +325,10 @@
             <div class="split-text">
                 <h2>Repositorio y Flujo de Trabajo</h2>
                 <ul>
-                    <li><span class="highlight">Control de Versiones:</span> GitHub como única fuente de verdad.</li>
-                    <li><span class="highlight">Aislamiento Seguro:</span> Ramificación estratégica mediante <em>Feature Branch Workflow</em> para proteger la rama <code>main</code>.</li>
-                    <li><span class="highlight">Trazabilidad:</span> Commits atómicos, bloqueo de compilados vía <code>.gitignore</code> y versionado semántico con <em>Git Tags</em>.</li>
-                    <li><span class="highlight">Documentación:</span> Archivo <code>README.md</code> exhaustivo con instrucciones de despliegue del software.</li>
+                    <li><span class="highlight">Control de Versiones:</span> GitHub como entorno centralizado de coordinación.</li>
+                    <li><span class="highlight">Aislamiento Seguro:</span> Ramificación estratégica mediante <em>Feature Branch Workflow</em> protegiendo la rama <code>main</code>.</li>
+                    <li><span class="highlight">Trazabilidad:</span> Commits atómicos descriptivos y versionado semántico mediante la aplicación de <em>Git Tags</em>.</li>
+                    <li><span class="highlight">Documentación:</span> Archivo <code>README.md</code> exhaustivo con instrucciones de ejecución desde cero.</li>
                 </ul>
             </div>
             <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80');"></div>
@@ -338,12 +338,12 @@
             <div class="slide-number">08. ENTORNOS DE DESARROLLO</div>
             <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=1000&q=80');"></div>
             <div class="split-text">
-                <h2>Integración y Comandos Avanzados</h2>
+                <h2>Comandos Avanzados de Integración</h2>
                 <ul>
-                    <li><span class="highlight">Gestión de Concurrencia:</span> Uso experto de herramientas de resolución de colisiones.</li>
+                    <li><span class="highlight">Gestión de Concurrencia:</span> Uso experto de herramientas de resolución de colisiones en Git.</li>
                     <li><span class="highlight">Memoria Caché:</span> Empleo de <code>git stash</code> para congelar el trabajo local ante desincronizaciones de red.</li>
-                    <li><span class="highlight">Historial Lineal:</span> Aplicación de <code>git rebase</code> y posterior <code>git stash pop</code> para reinyectar código de forma limpia.</li>
-                    <li><span class="highlight">Automatización:</span> Ciclo de construcción de dependencias orquestado mediante <em>Apache Maven</em>.</li>
+                    <li><span class="highlight">Historial Lineal:</span> Aplicación de <code>git rebase</code> para descargar cambios del servidor manteniendo una línea temporal secuencial.</li>
+                    <li><span class="highlight">Integración Continua:</span> Ejecución de <code>git stash pop</code> para reinyectar el código local logrando una sincronización fluida entre ramas.</li>
                 </ul>
             </div>
         </div>
