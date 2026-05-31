@@ -229,7 +229,7 @@
             <div class="content">
                 <span class="tag">Proyecto de 1° DAM</span>
                 <h1>CRM PowerBites</h1>
-                <p style="font-size: 2.5rem; color: var(--blanco_leche); font-weight: 300;">Desarrollo Técnico y Arquitectura de Software</p>
+                <p style="font-size: 2.5rem; color: var(--blanco_leche); font-weight: 300;">Arquitectura Técnica y Desarrollo Funcional</p>
                 <div style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 30px;">
                     <p style="font-size: 1.8rem; color: var(--verde);">Renzo Vidalon & Diego Carnicero</p>
                 </div>
@@ -239,12 +239,12 @@
         <div class="slide layout-split">
             <div class="slide-number">01. BASE DE DATOS</div>
             <div class="split-text">
-                <h2>Modelo Relacional y Operaciones DML</h2>
+                <h2>Modelo Relacional y Transacciones</h2>
                 <ul>
-                    <li><span class="highlight">Arquitectura de Datos:</span> Implementación de 5 entidades clave (Clientes, Usuarios, Productos, Ventas, Detalle).</li>
-                    <li><span class="highlight">Motores:</span> Persistencia diseñada en Oracle Database y migrada a MySQL.</li>
-                    <li><span class="highlight">Transaccionalidad:</span> Scripts PL/SQL con 5 operaciones exactas de creación, modificación y eliminación por tabla.</li>
-                    <li><span class="highlight">Seguridad Referencial:</span> Bloques anónimos protegidos mediante <code>COMMIT</code> y <code>ROLLBACK</code> ante excepciones.</li>
+                    <li><span class="highlight">Arquitectura de Datos:</span> Diseño estructurado en 5 entidades clave (Oracle Database a MySQL).</li>
+                    <li><span class="highlight">Sentencias DML:</span> Operaciones de guardado manipuladas mediante bloques encapsulados.</li>
+                    <li><span class="highlight">Principio de Atomicidad:</span> El sistema ejecuta <code>ROLLBACK</code> ante errores de integridad para evitar registros corruptos.</li>
+                    <li><span class="highlight">Consolidación:</span> Uso de <code>COMMIT</code> para garantizar un guardado definitivo y seguro.</li>
                 </ul>
             </div>
             <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80'); background-position: left;"></div>
@@ -256,10 +256,10 @@
             <div class="split-text">
                 <h2>Lógica de Servidor (PL/SQL)</h2>
                 <ul>
-                    <li><span class="highlight">Bloques Nombrados:</span> 2 procedimientos y 2 funciones programados directamente en el servidor por cada tabla.</li>
-                    <li><span class="highlight">Lógica Interna:</span> Uso de bucles, control de flujo y funciones nativas para validaciones automáticas.</li>
-                    <li><span class="highlight">Análisis de Información:</span> 25 cursores implementados (5 por entidad).</li>
-                    <li><span class="highlight">Eficiencia:</span> Uso mixto de cursores explícitos (<code>OPEN/FETCH</code>) e implícitos optimizados (<code>FOR IN</code>).</li>
+                    <li><span class="highlight">Automatización Autónoma:</span> Implementación de procedimientos y funciones SQL para auditar formatos o aplicar descuentos.</li>
+                    <li><span class="highlight">Extracción de Datos:</span> Desarrollo de 25 consultas estructuradas de forma independiente.</li>
+                    <li><span class="highlight">Optimización de Memoria:</span> Uso de Cursores Explícitos (control total) e Implícitos (rendimiento).</li>
+                    <li><span class="highlight">Generación de Reportes:</span> Procesamiento masivo de datos sin penalizar la velocidad del servidor.</li>
                 </ul>
             </div>
         </div>
@@ -267,12 +267,12 @@
         <div class="slide layout-split">
             <div class="slide-number">03. PROGRAMACIÓN</div>
             <div class="split-text">
-                <h2>Arquitectura de Capas Estricta</h2>
+                <h2>Arquitectura en Capas Estricta</h2>
                 <ul>
-                    <li><span class="highlight">Capa de Presentación:</span> Controladores robustos para interactuar con el usuario y bloquear fallos de tipografía.</li>
-                    <li><span class="highlight">Capa de Negocio (Services):</span> El cerebro del sistema. Filtra y veta datos corruptos aplicando reglas de negocio antes de guardar.</li>
-                    <li><span class="highlight">Capa de Persistencia (Repositories):</span> Ejecuta el mapeo objeto-relacional y aísla las sentencias SQL.</li>
-                    <li><span class="highlight">Capa de Entidades (POJO):</span> Encapsulan el estado en memoria para transportar la información.</li>
+                    <li><span class="highlight">Capa de Presentación:</span> Controladores que interactúan con el usuario y bloquean excepciones tipográficas.</li>
+                    <li><span class="highlight">Capa de Negocio (Servicios):</span> Actúa como el cerebro; aplica reglas y veta operaciones incorrectas.</li>
+                    <li><span class="highlight">Capa de Persistencia (Repositorios):</span> Aísla la comunicación con la base de datos evitando inyecciones de código.</li>
+                    <li><span class="highlight">Capa de Entidades:</span> Moldes estructurados que empaquetan la información del sistema de forma segura.</li>
                 </ul>
             </div>
             <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80');"></div>
@@ -284,10 +284,10 @@
             <div class="split-text">
                 <h2>POO, Conectividad y Exportación</h2>
                 <ul>
-                    <li><span class="highlight">POO Aplicada:</span> Herencia (superclase <code>Persona</code>), encapsulamiento absoluto y polimorfismo dinámico (<code>@Override</code>).</li>
-                    <li><span class="highlight">Gestión de Red:</span> Patrón Singleton para una única conexión JDBC y estructura <code>try-with-resources</code> para control de memoria.</li>
-                    <li><span class="highlight">Seguridad:</span> Prevención de inyecciones de código mediante <code>PreparedStatement</code>.</li>
-                    <li><span class="highlight">Persistencia Externa:</span> Motor de I/O nativo para exportar la base de datos a un fichero físico plano <code>.csv</code>.</li>
+                    <li><span class="highlight">Programación Orientada a Objetos:</span> Uso de herencia y polimorfismo (superclase <code>Persona</code>) para evitar duplicidades de código.</li>
+                    <li><span class="highlight">Conectividad Eficiente:</span> Uso del driver JDBC implementando el patrón <code>Singleton</code>.</li>
+                    <li><span class="highlight">Gestión de Tráfico:</span> Garantiza un canal único de comunicación evitando colapsos ante accesos simultáneos.</li>
+                    <li><span class="highlight">Salida de Datos (I/O):</span> Motor integrado para exportar listas desde la RAM a formato físico CSV.</li>
                 </ul>
             </div>
         </div>
@@ -295,12 +295,12 @@
         <div class="slide layout-split">
             <div class="slide-number">05. LENGUAJE DE MARCAS</div>
             <div class="split-text">
-                <h2>Diseño, Interfaz y Estilos</h2>
+                <h2>Frontend y Metodología BEM</h2>
                 <ul>
-                    <li><span class="highlight">Estructura Semántica:</span> Vistas construidas bajo estándares HTML5, independientes del backend Java.</li>
-                    <li><span class="highlight">Layout Dinámico:</span> Interfaz fluida y responsive orquestada mediante <code>CSS Grid Layout</code>.</li>
-                    <li><span class="highlight">Variables Globales:</span> Centralización de la paleta corporativa en la pseudoclase <code>:root</code>.</li>
-                    <li><span class="highlight">Metodología BEM:</span> Aplicación estricta de "Bloque, Elemento, Modificador" para evitar colisiones en cascada.</li>
+                    <li><span class="highlight">Estructura Accesible:</span> Diseño de interfaz moderna utilizando HTML5 semántico y CSS3 responsivo.</li>
+                    <li><span class="highlight">Organización de Estilos:</span> Aplicación de la metodología BEM (Bloque, Elemento, Modificador).</li>
+                    <li><span class="highlight">Aislamiento Visual:</span> Desarrollo por componentes independientes (ej. menú aislado de las tablas).</li>
+                    <li><span class="highlight">Mantenimiento Seguro:</span> Previene colisiones en la cascada de estilos garantizando que los diseños no se desconfiguren.</li>
                 </ul>
             </div>
             <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80');"></div>
@@ -310,12 +310,12 @@
             <div class="slide-number">06. LENGUAJE DE MARCAS</div>
             <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1555099962-4199c345e5dd?auto=format&fit=crop&w=1000&q=80');"></div>
             <div class="split-text">
-                <h2>Dinamismo JS y Persistencia Local</h2>
+                <h2>Dinamismo JS y Persistencia</h2>
                 <ul>
-                    <li><span class="highlight">Programación Client-Side:</span> Clases JS ES6 para cada entidad, uso de arrow functions y callbacks.</li>
-                    <li><span class="highlight">Manipulación DOM:</span> Inyección de contenido en caliente interceptando eventos de usuario.</li>
-                    <li><span class="highlight">Almacenamiento Local:</span> Uso de <code>sessionStorage</code> para retener y simular el CRUD del lado del navegador.</li>
-                    <li><span class="highlight">Serialización:</span> Formateo y recuperación de estados de la aplicación mediante <code>JSON</code>.</li>
+                    <li><span class="highlight">Renderizado en Tiempo Real:</span> Uso de JavaScript ES6 para manipulación directa del DOM sin recargas de página.</li>
+                    <li><span class="highlight">Gestión de Estados:</span> Implementación de persistencia del lado del cliente utilizando <code>sessionStorage</code>.</li>
+                    <li><span class="highlight">Prevención de Pérdidas:</span> Recuperación de datos si el navegador se actualiza por error.</li>
+                    <li><span class="highlight">Serialización:</span> Almacenamiento temporal de carritos y datos de ventas en formato <code>JSON</code>.</li>
                 </ul>
             </div>
         </div>
@@ -325,10 +325,10 @@
             <div class="split-text">
                 <h2>Repositorio y Flujo de Trabajo</h2>
                 <ul>
-                    <li><span class="highlight">Control de Versiones:</span> GitHub como entorno centralizado de coordinación.</li>
-                    <li><span class="highlight">Aislamiento Seguro:</span> Ramificación estratégica mediante <em>Feature Branch Workflow</em> protegiendo la rama <code>main</code>.</li>
-                    <li><span class="highlight">Trazabilidad:</span> Commits atómicos descriptivos y versionado semántico mediante la aplicación de <em>Git Tags</em>.</li>
-                    <li><span class="highlight">Documentación:</span> Archivo <code>README.md</code> exhaustivo con instrucciones de ejecución desde cero.</li>
+                    <li><span class="highlight">Ecosistema en la Nube:</span> Código centralizado en GitHub para el trabajo colaborativo seguro.</li>
+                    <li><span class="highlight">Aislamiento Estratégico:</span> Ramificación aislada protegiendo la rama <code>main</code> de producción en todo momento.</li>
+                    <li><span class="highlight">Buenas Prácticas:</span> Control de versiones con <em>commits</em> atómicos y marcado de hitos con <em>Git Tags</em>.</li>
+                    <li><span class="highlight">Despliegue Documentado:</span> Elaboración de <code>README.md</code> exhaustivo con los pasos de instalación.</li>
                 </ul>
             </div>
             <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80');"></div>
@@ -338,12 +338,12 @@
             <div class="slide-number">08. ENTORNOS DE DESARROLLO</div>
             <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=1000&q=80');"></div>
             <div class="split-text">
-                <h2>Comandos Avanzados de Integración</h2>
+                <h2>Integración y Resolución de Conflictos</h2>
                 <ul>
-                    <li><span class="highlight">Gestión de Concurrencia:</span> Uso experto de herramientas de resolución de colisiones en Git.</li>
-                    <li><span class="highlight">Memoria Caché:</span> Empleo de <code>git stash</code> para congelar el trabajo local ante desincronizaciones de red.</li>
-                    <li><span class="highlight">Historial Lineal:</span> Aplicación de <code>git rebase</code> para descargar cambios del servidor manteniendo una línea temporal secuencial.</li>
-                    <li><span class="highlight">Integración Continua:</span> Ejecución de <code>git stash pop</code> para reinyectar el código local logrando una sincronización fluida entre ramas.</li>
+                    <li><span class="highlight">Gestión de Concurrencia:</span> Uso de comandos avanzados ante desincronizaciones del código local.</li>
+                    <li><span class="highlight">Congelación de Estado:</span> Uso de <code>git stash</code> para pausar modificaciones temporalmente en la memoria caché.</li>
+                    <li><span class="highlight">Historial Lineal:</span> Ejecución de <code>git rebase</code> para descargar actualizaciones limpias del servidor.</li>
+                    <li><span class="highlight">Integración Continua:</span> Reincorporación de líneas propias logrando una sincronización perfecta y libre de errores.</li>
                 </ul>
             </div>
         </div>
@@ -352,7 +352,7 @@
             <div class="content" style="background: rgba(26,26,26,0.85); padding: 60px; border-radius: 20px; border: 1px solid rgba(242, 174, 46, 0.4);">
                 <h2 style="border: none; text-align: center; margin-bottom: 30px; font-size: 4rem;">Conclusión del Proyecto</h2>
                 <ul style="text-align: left; display: inline-block; max-width: 900px; margin: 0 auto;">
-                    <li><span class="highlight" style="font-size: 1.8rem;">Integración Transversal:</span> Los módulos informáticos exigen integración total; un fallo relacional tumba instantáneamente la lógica del backend.</li>
+                    <li><span class="highlight" style="font-size: 1.8rem;">Integración Transversal:</span> Los distintos módulos exigen integración total; un fallo relacional tumba la lógica del backend.</li>
                     <li style="margin-top: 30px;"><span class="highlight" style="font-size: 1.8rem;">Preparación Técnica:</span> PowerBites CRM certifica nuestra preparación para afrontar de manera resolutiva el ciclo de vida del software profesional.</li>
                 </ul>
             </div>
